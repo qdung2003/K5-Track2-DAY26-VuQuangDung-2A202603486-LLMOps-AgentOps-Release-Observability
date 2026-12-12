@@ -1,0 +1,9 @@
+# CP4 — same tickets v1 vs v2 (Langfuse JP)
+
+T003
+  v1 eval-main-90f548b8 trace ba8d588b8b2a8c17473ea380be1b95c4 priority miss
+  v2 eval-main-265ada44 trace e0ef2feece3231c5f3a643ef95cd7378 priority ok
+
+T014
+  v1 trace 824c4afefedcac60f43dff90258deb62
+  v2 trace beb75387c59cdb87293339a99b28474f

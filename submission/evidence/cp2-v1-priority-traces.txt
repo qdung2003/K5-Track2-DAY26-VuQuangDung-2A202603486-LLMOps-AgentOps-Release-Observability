@@ -1,0 +1,11 @@
+# CP2 — v1 baseline traced (eval-main-90f548b8, traced=true)
+# python src/run.py eval --bundle release/bundles/v1.yaml --out submission/reports/eval-v1-baseline.json
+# Langfuse JP, version label v1-417e8368
+
+Weakest field: priority 65%
+
+T003 trace_id=ba8d588b8b2a8c17473ea380be1b95c4
+  output priority=P3 (category giao_tre)
+
+T014 trace_id=824c4afefedcac60f43dff90258deb62
+  output category=khac priority=P3

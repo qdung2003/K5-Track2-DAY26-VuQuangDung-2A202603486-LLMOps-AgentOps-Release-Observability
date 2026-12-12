@@ -1,0 +1,13 @@
+python src/run.py drift
+
+category      của bạn   cao điểm
+  giao_tre       40.0%    57.5%
+  hang_hong      30.0%     5.0%
+  sai_dia_chi     5.0%    17.5%
+  hoan_tien      20.0%    10.0%
+  khac            5.0%    10.0%
+PSI = 0.7720 -> drift
+
+eval --label production --dataset peak (bundle v2, không đổi):
+  score 83.3% [cat 80.0%, pri 85.0%, esc 85.0%] json_valid 90.0%
+so với main: score 95.0% json_valid 100.0%
