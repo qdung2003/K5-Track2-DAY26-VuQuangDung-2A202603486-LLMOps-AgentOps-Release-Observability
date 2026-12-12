@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day26 Release gate — VuQuangDung-2A202603486
 
-> Số liệu và trace id lấy từ lần eval **có gửi Langfuse JP** (MSSV `2A202603486`). Host: `https://jp.cloud.langfuse.com`. Ảnh UI Langfuse/PR chưa chụp trong repo.
+> Số liệu và trace id từ eval **có gửi Langfuse JP** (MSSV `2A202603486`). Host: `https://jp.cloud.langfuse.com`. Ảnh PR/Actions đã commit. Ảnh UI Langfuse (đăng nhập) chưa có.
 
 ## 1. Thông tin
 
@@ -8,8 +8,9 @@
 - MSSV (trùng `student.yaml`): 2A202603486
 - Email: (không ghi)
 - Link repository: https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability
-- Dataset version: `ds-d653be3efc` (main, 20 ticket)
+- Dataset version: `ds-d653be3efc` (main, 20 ticket); peak `ds-17e3bcba3c`
 - Hệ điều hành / Python: Windows 11 / Python 3.13.15
+- Ticket và lỗi CP5 chọn theo hash MSSV nên mỗi người một bộ; mock LLM deterministic nên coach chạy lại `submission/reports/` ra cùng số.
 
 ## 2. CP1 — Trace agent ADK
 
@@ -88,7 +89,7 @@
 
 - C1: CP1 xong; Example 4 `3a853dab75b65810ed9097745d6f1018`; thiếu PNG Langfuse đã đăng nhập.
 - C2–C5: report traced + audit; PNG PR/Actions xanh/đỏ đã có.
-- C6: repo/MSSV đúng.
+- C6: repo/MSSV đúng; JSON/audit/report đã push `main`. Còn nộp link LMS và (nếu muốn đủ C1) ảnh Langfuse.
 - Bonus B1+B2: đã cài và chạy.
 - Học được: gate phải tách thiếu bằng chứng (INCONCLUSIVE) khỏi FAIL; rollback = dời nhãn trên digest bất biến.
 
