@@ -16,7 +16,7 @@
 - Code TODO 2–7 đã điền trong `src/part1_adk_tracing.py`.
 - Host EU/US: 401; JP `https://jp.cloud.langfuse.com`: 200. Đã đặt `LANGFUSE_BASE_URL` sang JP. Log: `submission/evidence/cp1-credentials-check-20261212.txt`.
 - CP1 chạy thành công sau khi đổi host JP. Example 1 in tool greeting; Example 2/3 chạy pipeline; Example 4 `trace_id` **`3a853dab75b65810ed9097745d6f1018`** (score `user-feedback` = 1).
-- Ảnh Example 1/2/3/4: **chưa chụp UI** — trace đã gửi Langfuse JP; cần chụp màn hình thủ công (không lộ key).
+- Ảnh Example 1/2/3/4 trên Langfuse UI: chưa có (cần đăng nhập JP rồi chụp; không lộ key). Trace đã gửi; Example 4 id `3a853dab75b65810ed9097745d6f1018`.
 - Vì sao Example 2 phải dùng `run_async()`: `propagate_attributes` gắn tên/tag/metadata qua OpenTelemetry context của task hiện tại. `runner.run()` chạy vòng lặp đồng bộ, cắt đứt context OTel nên attributes không vào span; `run_async()` giữ context xuyên suốt `async for`.
 
 ## 3. CP2 — Release unit và baseline
@@ -53,7 +53,7 @@
 - Đánh đổi: prompt dài hơn → cost +22%, p95 +3.4%, vẫn trong policy.
 - `paused`: `rel-5b51aff4dd`, judge-timeout 0.3, coverage 60% < 0.9, production vẫn v1.
 - `promoted`: `rel-4ff139f05f`, PASS, production v2.
-- Link PR check `eval-gate` xanh: https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability/pull/1 (workflow run success: https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability/actions/runs/48956935253)
+- PR #1 đã **Merged**; check `eval-gate` xanh. Ảnh: `submission/evidence/cp4-pr-green.png`, `cp4-pr-checks.png`, `cp4-actions-green.png`. Run: https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability/actions/runs/48956935253
 - So cùng ticket T003: v1 trace `ba8d588b8b2a8c17473ea380be1b95c4` (priority sai P3) vs v2 run `eval-main-265ada44` trace `e0ef2feece3231c5f3a643ef95cd7378` (priority đúng). T014: v1 `824c4afefedcac60f43dff90258deb62` vs v2 `beb75387c59cdb87293339a99b28474f`.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
@@ -70,7 +70,7 @@
 - **Override:** `emergency-promotion-v1`, reason Sales ép lên đêm, ticket INC-2601. Nên: tên override trong allowlist, bắt buộc reason+ticket, ghi audit, time-box, bắt buộc rollback plan.
 - **Rollback:** `rollback --to-version 2 --ticket INC-2601`. Chỉ dời nhãn production, không deploy lại code; vài giây vs rebuild.
 - **Phòng ngừa:** cấm merge khi CI `eval-gate` đỏ; override cần 2 người; cảnh báo khi digest production ≠ file đã review.
-- Link PR check đỏ (không merge): https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability/pull/2 (workflow run failure: https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability/actions/runs/48956935954)
+- PR #2 **Open, không merge**. Check `gate` đỏ. Ảnh: `submission/evidence/cp5-pr-red.png`, `cp5-pr-checks.png`, `cp5-actions-red.png`. Run: https://github.com/qdung2003/K5-Track2-DAY26-VuQuangDung-2A202603486-LLMOps-AgentOps-Release-Observability/actions/runs/48956935954
 
 ## 7. Bonus
 
@@ -82,12 +82,12 @@
 - Langfuse EU/US 401; JP 200. Eval baseline/v2/v3/peak đã gửi trace (`traced=true`).
 - Gemini generate timeout 30s: `504`; CP1 chạy xong trên JP.
 - `pytest` Windows `PermissionError` `%TEMP%\pytest-of-LAPTOP`; `TMPDIR=.tmp` thì 12 test pass.
-- Ảnh UI Langfuse/PR: chưa lưu PNG (không tự đăng nhập UI). Check GitHub: PR #1 xanh, PR #2 đỏ.
+- Ảnh PR/Actions đã lưu. Ảnh Langfuse UI chưa có (cần đăng nhập).
 
 ## 9. Tự đánh giá
 
-- C1: CP1 xong; Example 4 `3a853dab75b65810ed9097745d6f1018`; thiếu PNG UI.
-- C2–C5: report traced + audit + PR #1/#2; thiếu PNG UI.
+- C1: CP1 xong; Example 4 `3a853dab75b65810ed9097745d6f1018`; thiếu PNG Langfuse đã đăng nhập.
+- C2–C5: report traced + audit; PNG PR/Actions xanh/đỏ đã có.
 - C6: repo/MSSV đúng.
 - Bonus B1+B2: đã cài và chạy.
 - Học được: gate phải tách thiếu bằng chứng (INCONCLUSIVE) khỏi FAIL; rollback = dời nhãn trên digest bất biến.
