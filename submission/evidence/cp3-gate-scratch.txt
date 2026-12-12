@@ -1,0 +1,14 @@
+# CP3 — so baseline v1 với scratch/v1-temp.yaml (temperature 0.9)
+# Lệnh:
+# python src/run.py eval --bundle scratch/v1-temp.yaml
+# python src/run.py gate --baseline submission/reports/eval-v1-baseline.json --candidate submission/reports/eval-scratch-temp.json
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.1167 <= 0.02
+  [OK ] p95_latency_ratio        1.0000 <= 1.3
+  [OK ] cost_ratio               1.0000 <= 2.0
+  - score_drop: 0.116667 <= 0.02 không đạt
+
+Baseline score 80.0% vs candidate 68.3%. Drop 11.67 điểm % > 2 điểm % nên FAIL dù json_valid vẫn 100%.

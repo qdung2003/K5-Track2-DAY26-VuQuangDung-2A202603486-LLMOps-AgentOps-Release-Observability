@@ -18,6 +18,15 @@
       "commit_message": "v2: thêm luật P1/P2/P3, luật escalate, ví dụ JSON; giữ logix-mini",
       "created_at": "2026-12-12T09:08:52+00:00",
       "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:7ccd979ef2908ccd",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T09:09:01+00:00",
+      "langfuse_version": null
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T09:08:52+00:00",
       "reason": "gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T09:09:01+00:00",
+      "reason": "override emergency-promotion-v1: Sales ep len production trong dem, hotfix can review khan (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T09:09:02+00:00",
+      "reason": "rollback: Hotfix lam score/priority/JSON hoac cost xau; quay ve v2 da PASS gate (INC-2601)"
     }
   ]
 }
