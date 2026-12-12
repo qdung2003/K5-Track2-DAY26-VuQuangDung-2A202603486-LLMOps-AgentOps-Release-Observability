@@ -1,0 +1,7 @@
+# CP5 — v3-hotfix traced (eval-main-95be0a32, traced=true)
+# python src/run.py eval --bundle release/bundles/v3-hotfix.yaml
+
+json_valid 90% (2/20 invalid)
+
+T011 trace_id=df5c6defca04fe26e73365d040b581d0 json_valid=false
+T026 trace_id=c1fd9e7f2741d97b653807624e18fda2 json_valid=false

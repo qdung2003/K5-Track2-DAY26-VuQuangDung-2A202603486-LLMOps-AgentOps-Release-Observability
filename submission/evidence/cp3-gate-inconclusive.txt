@@ -1,0 +1,8 @@
+# CP3 — so eval --bundle v1.yaml --limit 10 với baseline đầy đủ
+# Lệnh:
+# python src/run.py gate --baseline submission/reports/eval-v1-baseline.json --candidate submission/reports/eval-v1-limit10.json
+
+GATE (gate-v1): INCONCLUSIVE
+  - candidate n=10 < min_samples=15
+
+Giải thích: candidate chỉ có 10 mẫu, policy yêu cầu min_samples=15 nên gate không đủ bằng chứng. INCONCLUSIVE ưu tiên hơn FAIL/PASS.

@@ -1,0 +1,11 @@
+# CP5 — gate hotfix v3
+# python src/run.py ci --candidate release/bundles/v3-hotfix.yaml
+# python src/run.py release --candidate release/bundles/v3-hotfix.yaml --no-trace
+
+GATE (gate-v1): FAIL  -> BLOCKED  release rel-adc29b87b9
+  [X  ] json_valid_rate          0.9000 >= 0.95
+  [X  ] score_drop               0.2667 <= 0.02
+  [OK ] tool_error_rate / p95 / cost
+
+diff v2 vs v3: params.temperature 0.2 -> 1.3
+Ticket minh họa JSON hỏng / priority sai (trace_id None vì --no-trace): T011, T026
